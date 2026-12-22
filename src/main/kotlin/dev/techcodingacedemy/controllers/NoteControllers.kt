@@ -16,37 +16,43 @@ import org.springframework.web.bind.annotation.RestController
 class NoteControllers(
     private val noteServices: NoteServices
 ) {
-    //Apply CRUD ACTION
+
+    // READ ALL NOTES
     @GetMapping
     fun getListOfNotes(): List<Note> {
         return noteServices.getNotes()
     }
 
-    //CREATE
+    // CREATE NOTE
     @PostMapping
     fun createNote(
         @RequestBody note: Note
-    ): Note? {
+    ): Note {
         return noteServices.createNotes(note)
     }
 
-    // UPDATE BY ID
+    // READ NOTE BY ID
+    @GetMapping("/{id}")
+    fun findNoteById(
+        @PathVariable id: String
+    ): Note? {
+        return noteServices.findNoteById(id)
+    }
+
+    // UPDATE NOTE BY ID
     @PutMapping("/{id}")
     fun updateNoteById(
         @PathVariable id: String,
-        note: Note
+        @RequestBody note: Note
     ): Note? {
         return noteServices.updateNoteById(id, note)
     }
 
-    // DELETE BY ID
+    // DELETE NOTE BY ID
     @DeleteMapping("/{id}")
-    fun deleteNoteById(@PathVariable id: String): Boolean {
+    fun deleteNoteById(
+        @PathVariable id: String
+    ): Boolean {
         return noteServices.deleteNote(id)
-    }
-
-    @GetMapping
-    fun findNoteById(id: String): Note? {
-        return noteServices.findNoteById(id)
     }
 }
