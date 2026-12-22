@@ -44,4 +44,9 @@ class NoteControllers(
     fun deleteNoteById(@PathVariable id: String): Boolean {
         return noteServices.deleteNote(id)
     }
+
+    @GetMapping
+    fun findNoteById(id: String): Note? {
+        return noteServices.findNoteById(id)
+    }
 }
