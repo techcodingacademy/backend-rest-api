@@ -22,8 +22,7 @@ class NoteControllers(
     fun createNote(
         @RequestBody note: Note
     ): Note?{
-
-
+      return noteServices.createNotes(note)
     }
 
 

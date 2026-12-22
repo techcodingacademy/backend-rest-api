@@ -9,5 +9,19 @@ class NoteServices(
 ) {
     fun getNotes(): List<Note> = noteRepository.getNotes()
 
-    fun createNotes():
+    fun createNotes(note: Note): Note {
+       return noteRepository.createNote(note)
+    }
+
+    fun findNoteById(id: String): Note? {
+        return  noteRepository.getNoteById(id)
+    }
+
+    fun deleteNote(id: String): Boolean {
+        return noteRepository.deleteNoteById(id)
+    }
+
+    fun updateNoteById(id: String,note: Note): Note? {
+        return noteRepository.updateNoteById(id,note)
+    }
 }
